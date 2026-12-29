@@ -37,6 +37,7 @@ class ExcelImageExtractionTest(unittest.TestCase):
                 with ZipFile(book, "w") as archive:
                     for name, content in media.items():
                         archive.writestr(f"xl/media/{name}", content)
+                    archive.writestr("docProps/thumbnail.jpeg", b"workbook preview")
 
                 paths = list(extractor_class(temp_dir=str(output)).extract_images(str(book)))
 
